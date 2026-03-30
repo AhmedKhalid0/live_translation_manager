@@ -1,0 +1,38 @@
+{% extends "templates/web.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block head_include %}
+<script src="/assets/live_translation_manager/js/live_translation_manager.js"></script>
+{% endblock %}
+
+{% block page_content %}
+<div class="container">
+    <h1>Live Translation Manager Test</h1>
+    <p>This page tests if the LiveTranslationManager JavaScript is loading properly.</p>
+    <div id="test-output"></div>
+    
+    <script>
+        console.log("Test page loaded");
+        
+        // Check if LiveTranslationManager is available
+        setTimeout(function() {
+            if (typeof LiveTranslationManager !== 'undefined') {
+                document.getElementById('test-output').innerHTML = '<div class="alert alert-success">✅ LiveTranslationManager is loaded!</div>';
+                console.log("LiveTranslationManager is available");
+                
+                // Try to initialize it
+                try {
+                    window.testTranslationManager = new LiveTranslationManager();
+                    document.getElementById('test-output').innerHTML += '<div class="alert alert-info">✅ LiveTranslationManager initialized successfully!</div>';
+                } catch (error) {
+                    document.getElementById('test-output').innerHTML += '<div class="alert alert-warning">⚠️ Error initializing: ' + error.message + '</div>';
+                }
+            } else {
+                document.getElementById('test-output').innerHTML = '<div class="alert alert-danger">❌ LiveTranslationManager is NOT loaded</div>';
+                console.log("LiveTranslationManager is NOT available");
+            }
+        }, 2000);
+    </script>
+</div>
+{% endblock %}

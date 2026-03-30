@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include live_translation_manager *.css
+recursive-include live_translation_manager *.csv
+recursive-include live_translation_manager *.html
+recursive-include live_translation_manager *.ico
+recursive-include live_translation_manager *.js
+recursive-include live_translation_manager *.json
+recursive-include live_translation_manager *.md
+recursive-include live_translation_manager *.png
+recursive-include live_translation_manager *.py
+recursive-include live_translation_manager *.svg
+recursive-include live_translation_manager *.txt
+recursive-exclude live_translation_manager *.pyc

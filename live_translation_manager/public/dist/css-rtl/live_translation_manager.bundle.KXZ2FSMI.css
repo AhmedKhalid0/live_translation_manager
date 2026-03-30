@@ -1,0 +1,253 @@
+/* ../../../../../tmp/tmp-568290-5UBqfWEYg2vr/live_translation_manager/live_translation_manager/public/css/live_translation_manager.bundle.css */
+#translation-mode-toggle {
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+#translation-mode-toggle:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+#translation-mode-toggle i {
+  margin-left: 4px;
+}
+.translation-mode-active {
+  position: relative;
+}
+.translation-mode-active::before {
+  content: "Translation Mode Active";
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #28a745;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  z-index: 9999;
+  animation: fadeInOut 3s ease-in-out;
+}
+@keyframes fadeInOut {
+  0%, 100% {
+    opacity: 0;
+  }
+  10%, 90% {
+    opacity: 1;
+  }
+}
+.translation-mode-active .translatable-element {
+  position: relative !important;
+  cursor: pointer !important;
+  border: 1px dashed #007bff !important;
+  background-color: rgba(0, 123, 255, 0.05) !important;
+  transition: all 0.2s ease !important;
+  border-radius: 2px !important;
+  margin: 1px !important;
+  padding: 2px !important;
+}
+.translation-mode-active .translatable-element:hover {
+  background-color: rgba(0, 123, 255, 0.15) !important;
+  border-color: #0056b3 !important;
+  transform: scale(1.02);
+  box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3) !important;
+}
+.translation-mode-active .translatable-element::after {
+  content: "\270f\fe0f";
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  background: linear-gradient(-45deg, #007bff, #0056b3);
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.translation-modal .modal-dialog {
+  max-width: 650px;
+  margin: 30px auto;
+}
+.translation-modal .modal-content {
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: none;
+}
+.translation-modal .modal-header {
+  background: linear-gradient(-45deg, #007bff, #0056b3);
+  color: white;
+  border-radius: 8px 8px 0 0;
+  padding: 15px 20px;
+}
+.translation-modal .modal-header .modal-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+.translation-modal .modal-header .close {
+  color: white;
+  opacity: 0.8;
+  font-size: 24px;
+  font-weight: 300;
+}
+.translation-modal .modal-header .close:hover {
+  opacity: 1;
+}
+.translation-modal .modal-body {
+  padding: 25px;
+  background: #f8f9fa;
+}
+.translation-modal .form-group {
+  margin-bottom: 20px;
+}
+.translation-modal .form-group label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 8px;
+  display: block;
+}
+.translation-modal textarea {
+  min-height: 80px;
+  border: 2px solid #e9ecef;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+  transition: border-color 0.3s ease;
+  resize: vertical;
+}
+.translation-modal textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+.translation-modal textarea[readonly] {
+  background-color: #e9ecef;
+  color: #6c757d;
+}
+.translation-modal #newTranslation {
+  font-family: "Arial", sans-serif;
+  direction: ltr;
+  text-align: left;
+}
+.translation-modal .modal-footer {
+  padding: 15px 25px;
+  background: white;
+  border-radius: 0 0 8px 8px;
+  border-top: 1px solid #e9ecef;
+}
+.translation-modal .btn {
+  padding: 8px 20px;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+.translation-modal .btn-primary {
+  background: linear-gradient(-45deg, #007bff, #0056b3);
+  border: none;
+}
+.translation-modal .btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+}
+.translation-modal .btn-secondary {
+  background: #6c757d;
+  border: none;
+}
+.translation-modal .btn-secondary:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+}
+.translation-modal .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+@media (max-width: 768px) {
+  .translation-modal .modal-dialog {
+    margin: 10px;
+    max-width: calc(100% - 20px);
+  }
+  .translation-modal .modal-body {
+    padding: 15px;
+  }
+  #translation-mode-toggle {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  .translation-mode-active .translatable-element::after {
+    width: 16px;
+    height: 16px;
+    font-size: 9px;
+    top: -6px;
+    left: -6px;
+  }
+}
+[dir=rtl] .translation-modal .modal-body {
+  text-align: left;
+}
+[dir=rtl] .translation-modal .form-group label {
+  text-align: left;
+}
+.translation-success {
+  border-color: #28a745 !important;
+  background-color: rgba(40, 167, 69, 0.1) !important;
+}
+.translation-error {
+  border-color: #dc3545 !important;
+  background-color: rgba(220, 53, 69, 0.1) !important;
+}
+.translation-mode-active .translatable-element:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+@media print {
+  .translation-mode-active .translatable-element::after {
+    display: none !important;
+  }
+  .translation-mode-active .translatable-element {
+    border: none !important;
+    background: transparent !important;
+  }
+  #translation-mode-toggle {
+    display: none !important;
+  }
+}
+@media (prefers-contrast: high) {
+  .translation-mode-active .translatable-element {
+    border-color: #000 !important;
+    background-color: #fff !important;
+  }
+  .translation-mode-active .translatable-element:hover {
+    background-color: #f0f0f0 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .translation-mode-active .translatable-element,
+  .translation-modal .btn,
+  #translation-mode-toggle {
+    transition: none !important;
+    animation: none !important;
+  }
+  .translation-mode-active .translatable-element:hover {
+    transform: none !important;
+  }
+}
+/*# sourceMappingURL=live_translation_manager.bundle.KXZ2FSMI.css.map */
